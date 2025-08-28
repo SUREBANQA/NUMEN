@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f766e" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <title>OSWB Platform</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <img src="./icons/icon.svg" alt="OSWB" class="brand-icon" />
+        <div>
+          <h1>Obicity Social Welfare Board</h1>
+          <p class="subtitle">Uhu-Na-Okwu • Umuikuku • Umunzeagwu</p>
+        </div>
+      </div>
+      <nav class="nav" id="nav" hidden>
+        <button id="nav-admin" class="nav-btn" data-target="admin">Admin</button>
+        <button id="nav-trustee" class="nav-btn" data-target="trustee">Trustee</button>
+        <button id="nav-user" class="nav-btn" data-target="user">User</button>
+        <button id="logoutBtn" class="btn btn-outline">Logout</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section id="auth" class="card">
+        <h2>Sign in</h2>
+        <p class="muted">Use the test accounts below to explore the dashboards.</p>
+        <div class="test-accounts">
+          <div>
+            <strong>Admin</strong>
+            <code>admin@oswb.local</code>
+            <code>admin123</code>
+          </div>
+          <div>
+            <strong>Trustee</strong>
+            <code>trustee@oswb.local</code>
+            <code>trustee123</code>
+          </div>
+          <div>
+            <strong>User</strong>
+            <code>user@oswb.local</code>
+            <code>user123</code>
+          </div>
+        </div>
+        <form id="loginForm" class="form-grid">
+          <label>
+            <span>Email</span>
+            <input id="email" type="email" placeholder="name@example.com" required />
+          </label>
+          <label>
+            <span>Password</span>
+            <input id="password" type="password" placeholder="••••••••" required />
+          </label>
+          <button class="btn" type="submit">Sign in</button>
+          <p id="loginError" class="error" hidden>Invalid credentials</p>
+        </form>
+      </section>
+
+      <section id="admin" class="card" hidden>
+        <h2>Admin Dashboard</h2>
+        <div class="kpis">
+          <div class="kpi"><span class="kpi-label">Members Assisted</span><span id="kpi-assisted" class="kpi-value">0</span></div>
+          <div class="kpi"><span class="kpi-label">Median Response (days)</span><span id="kpi-response" class="kpi-value">0</span></div>
+          <div class="kpi"><span class="kpi-label">Satisfaction Rate</span><span id="kpi-satisfaction" class="kpi-value">0%</span></div>
+          <div class="kpi"><span class="kpi-label">Funds Raised</span><span id="kpi-raised" class="kpi-value">₦0</span></div>
+          <div class="kpi"><span class="kpi-label">Funds Disbursed</span><span id="kpi-disbursed" class="kpi-value">₦0</span></div>
+        </div>
+        <h3 class="section-title">Recent Requests</h3>
+        <table class="table" id="admin-requests-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Requester</th>
+              <th>Village</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Created</th>
+              <th>Updated</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section id="trustee" class="card" hidden>
+        <h2>Trustee Dashboard</h2>
+        <p class="muted">Review and decide on pending requests from your village.</p>
+        <div id="trustee-pending"></div>
+      </section>
+
+      <section id="user" class="card" hidden>
+        <h2>User Dashboard</h2>
+        <form id="requestForm" class="form-grid">
+          <label>
+            <span>Purpose</span>
+            <input id="reqPurpose" type="text" placeholder="Medical, funeral, etc." required />
+          </label>
+          <label>
+            <span>Amount Requested (₦)</span>
+            <input id="reqAmount" type="number" min="1000" step="500" required />
+          </label>
+          <button class="btn" type="submit">Submit Request</button>
+          <p id="requestSuccess" class="success" hidden>Request submitted.</p>
+        </form>
+        <h3 class="section-title">My Requests</h3>
+        <div id="user-requests"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© <span id="year"></span> OSWB</span>
+      <span class="dot"></span>
+      <span class="muted">Integrity • Transparency • Accountability</span>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+  </html>
+

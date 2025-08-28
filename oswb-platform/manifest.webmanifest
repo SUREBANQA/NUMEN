@@ -1,0 +1,13 @@
+{
+  "name": "Obicity Social Welfare Board",
+  "short_name": "OSWB",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0b1324",
+  "theme_color": "#0f766e",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
+

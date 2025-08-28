@@ -1,0 +1,88 @@
+:root {
+  --bg: #0b1324;
+  --panel: #111827;
+  --muted: #94a3b8;
+  --text: #e5e7eb;
+  --brand: #0f766e;
+  --brand-900: #064e3b;
+  --accent: #c084fc;
+  --danger: #ef4444;
+  --success: #22c55e;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: linear-gradient(180deg, #0b1324 0%, #0b1324 60%, #0b1324 100%);
+  color: var(--text);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #1f2937;
+  position: sticky;
+  top: 0;
+  background: rgba(11, 19, 36, 0.9);
+  backdrop-filter: blur(6px);
+  z-index: 10;
+}
+.brand { display: flex; gap: 12px; align-items: center; }
+.brand h1 { font-size: 18px; margin: 0; }
+.subtitle { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+.brand-icon { width: 36px; height: 36px; }
+
+.nav { display: flex; gap: 8px; }
+.nav-btn { background: transparent; color: var(--text); border: 1px solid #334155; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+.nav-btn.active { border-color: var(--accent); color: var(--accent); }
+
+.container { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+.card { background: var(--panel); border: 1px solid #1f2937; border-radius: 14px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+.card + .card { margin-top: 16px; }
+
+.form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+label span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+input { width: 100%; padding: 10px 12px; background: #0f172a; color: var(--text); border: 1px solid #334155; border-radius: 10px; }
+
+.btn { background: linear-gradient(90deg, var(--brand), #14b8a6); border: none; color: white; padding: 10px 14px; border-radius: 10px; cursor: pointer; }
+.btn:hover { filter: brightness(1.05); }
+.btn:active { transform: translateY(1px); }
+.btn-outline { background: transparent; border: 1px solid #334155; color: var(--text); }
+.btn-danger { background: var(--danger); }
+.btn-success { background: var(--success); }
+
+.muted { color: var(--muted); }
+.error { color: var(--danger); }
+.success { color: var(--success); }
+
+.kpis { display: grid; grid-template-columns: repeat(5, minmax(120px, 1fr)); gap: 10px; margin: 10px 0 18px; }
+.kpi { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 12px; }
+.kpi-label { display: block; color: var(--muted); font-size: 12px; }
+.kpi-value { display: block; font-size: 22px; font-weight: 700; margin-top: 6px; }
+
+.table { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; }
+.table th, .table td { padding: 10px; border-bottom: 1px solid #1f2937; text-align: left; font-size: 14px; }
+.table th { color: var(--muted); font-weight: 600; background: #0b1222; }
+.table tr:hover td { background: #0f172a; }
+
+.list { display: grid; gap: 8px; }
+.list-item { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 10px; background: #0f172a; border: 1px solid #334155; border-radius: 10px; }
+.pill { padding: 3px 8px; border-radius: 999px; font-size: 12px; border: 1px solid #334155; }
+.pill.pending { color: #eab308; border-color: #eab30833; background: #eab30811; }
+.pill.approved { color: #22c55e; border-color: #22c55e33; background: #22c55e11; }
+.pill.rejected { color: #ef4444; border-color: #ef444433; background: #ef444411; }
+.pill.disbursed { color: #60a5fa; border-color: #60a5fa33; background: #60a5fa11; }
+
+.footer { display: flex; justify-content: center; gap: 10px; align-items: center; padding: 20px; color: var(--muted); }
+.dot { width: 4px; height: 4px; border-radius: 999px; background: #334155; display: inline-block; }
+
+.test-accounts { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin: 8px 0 14px; }
+.test-accounts code { display: inline-block; margin-right: 8px; padding: 2px 6px; border: 1px solid #334155; background: #0f172a; border-radius: 6px; }
+
+@media (max-width: 900px) {
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+}
